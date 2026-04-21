@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Activity UI</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:-apple-system,sans-serif;
+background:url("https://i.pinimg.com/736x/c2/c2/c0/c2c2c0a464924f4c629c097d11e8f91f.jpg") center/cover no-repeat;
+color:white;
+}
+
+.wrapper{
+width:320px;
+}
+
+.glass{
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(14px);
+border-radius:24px;
+padding:25px;
+text-align:center;
+box-shadow:0 0 0 2px rgba(255,255,255,0.4),
+0 8px 25px rgba(0,0,0,0.2);
+}
+
+.avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+margin:auto;
+display:block;
+}
+
+.phone{
+margin-top:15px;
+background:rgba(255,255,255,0.35);
+padding:14px;
+border-radius:14px;
+font-size:20px;
+display:none;
+box-shadow:0 0 0 1px rgba(255,255,255,0.5);
+}
+
+/* КНОПКА ПО ЦЕНТРУ */
+
+.next{
+margin:20px auto 0 auto;
+display:none;
+padding:14px 20px;
+background:#ff66cc;
+border:none;
+border-radius:14px;
+color:white;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+box-shadow:0 0 0 1px rgba(255,255,255,0.5);
+}
+
+.title{
+font-size:30px;
+margin-bottom:15px;
+color:#ffb3f0;
+text-shadow:0 0 12px #ff8de1;
+}
+
+.days{
+display:none;
+}
+
+.day{
+background:rgba(255,255,255,0.35);
+margin:12px 0;
+padding:16px;
+border-radius:14px;
+cursor:pointer;
+font-size:18px;
+font-weight:600;
+text-align:left;
+box-shadow:0 0 0 1px rgba(255,255,255,0.5);
+transition:.3s;
+}
+
+.day:hover{
+background:rgba(255,255,255,0.6);
+}
+
+.list{
+display:none;
+}
+
+.item{
+background:rgba(255,255,255,0.35);
+margin:12px 0;
+padding:18px;
+border-radius:16px;
+opacity:0;
+transform:translateY(20px);
+transition:.5s;
+box-shadow:0 0 0 1px rgba(255,255,255,0.5);
+
+font-size:19px;
+font-weight:600;
+text-align:left;
+}
+
+.item.show{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<!-- STEP 1 -->
+
+<div class="glass" id="profile" onclick="openProfile()">
+
+<img id="avatar" class="avatar"
+src="https://i.pinimg.com/736x/95/2a/5f/952a5f4cf82c764d6dac647da52a480b.jpg">
+
+<div id="phone" class="phone">+12 345 67 89</div>
+
+<button class="next" id="nextBtn" onclick="goNext(event)">Next</button>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div class="glass" id="activity" style="display:none">
+
+<div class="title">Check Activity</div>
+
+<div class="days">
+<div class="day" onclick="openDay()">Tuesday</div>
+<div class="day" onclick="openDay()">Wednesday</div>
+<div class="day" onclick="openDay()">Thursday</div>
+<div class="day" onclick="openDay()">Friday</div>
+</div>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div class="glass list" id="list">
+
+<div class="item">Office — 5h</div>
+<div class="item">Restaurant — 3h</div>
+<div class="item">Park — 1h</div>
+<div class="item">Gym</div>
+<div class="item">Flower Boutique — 21m</div>
+<div class="item">Bakery — 20m</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openProfile(){
+
+document.getElementById("avatar").src=
+"https://i.pinimg.com/736x/ed/65/10/ed6510a8387372cd6ced39dc02155ecd.jpg"
+
+document.getElementById("phone").style.display="block"
+document.getElementById("nextBtn").style.display="block"
+
+}
+
+function goNext(e){
+e.stopPropagation()
+
+document.getElementById("profile").style.display="none"
+document.getElementById("activity").style.display="block"
+document.querySelector(".days").style.display="block"
+}
+
+function openDay(){
+
+document.getElementById("activity").style.display="none"
+document.getElementById("list").style.display="block"
+
+let items=document.querySelectorAll(".item")
+
+items.forEach((el,i)=>{
+setTimeout(()=>{
+el.classList.add("show")
+},i*250)
+})
+
+}
+
+</script>
+
+</body>
+</html>
